@@ -53,10 +53,11 @@ h1,h2,p{margin:0}
 .lead{color:#3b2412;font-weight:600;text-align:center;font-style:italic;font-size:21px;max-width:32ch;margin:0 auto;text-shadow:0 1px 0 rgba(255,240,210,.6)}
 
 /* tarjeta sobre foto */
-.stack{position:relative;padding-bottom:120px}
+.stack{position:relative;padding-bottom:190px}
 .stack .card{position:absolute;left:8%;right:8%;bottom:0;background:var(--paper);padding:22px 18px 24px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px;align-items:center}
 .card h2{font-family:var(--f-caps);font-weight:400;letter-spacing:.2em;font-size:22px}
 .card .big{font-size:22px;font-weight:600}
+.card .habra{font-style:italic;font-size:20px;color:var(--soft)}
 .card .rule{width:50px;height:1px;background:var(--gold);margin:8px 0}
 .btn{display:inline-block;margin-top:10px;padding:10px 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-family:var(--f-caps);letter-spacing:.18em;font-size:14px;transition:background .2s,color .2s}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper);outline:none}
@@ -132,17 +133,11 @@ h1,h2,p{margin:0}
       <p>De 12:00 pm a 6:00 pm</p>
       <span class="rule"></span>
       <p>En el ranchito de la familia</p>
+      <span class="rule"></span>
+      <p class="habra">Habrá comida, música<br>y ambiente familiar</p>
       <a class="btn" href="https://maps.app.goo.gl/K3vAFN6sAqyxcEsdA" target="_blank" rel="noopener">Ver ubicación</a>
     </div>
   </section>
-
-  <div class="sign" id="sign">
-    <svg class="ropes" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 3 L16.5 30.5 M50 3 L83.5 30.5" stroke="#c9a77a" stroke-width="3.2" stroke-dasharray="6 2" vector-effect="non-scaling-stroke" fill="none"/></svg><span class="nail" aria-hidden="true"></span>
-    <div class="plank">
-      <h2>Lo que habrá</h2>
-      <ul><li>Comida</li><li>Música</li><li>Ambiente familiar</li></ul>
-    </div>
-  </div>
 
   <section class="gallery tacks" aria-label="Fotos del ranchito">
     <div class="track" id="track">
@@ -186,11 +181,6 @@ h1,h2,p{margin:0}
   document.getElementById('next').onclick=function(){go(idx()+1)};
   track.addEventListener('scroll',function(){var i=idx();dots.forEach(function(d,k){d.classList.toggle('on',k===i)})});
 
-  var sign=document.getElementById('sign');
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){sign.classList.add('swing');io.disconnect()}},{threshold:.4});
-    io.observe(sign);
-  }
 })();
 </script>
 </body></html>
