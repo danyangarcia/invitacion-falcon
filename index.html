@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0"><title>Convivio Guadalupano Familia Falcón</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&family=Sacramento&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&family=Sacramento&family=Rye&family=Amatic+SC:wght@700&display=swap">
 <style>
 /* Layout: una sola columna estrecha tipo carta, fotos a todo el ancho, secciones que aparecen al bajar */
 :root{
@@ -66,16 +66,34 @@ figure{margin:0}
 .photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;color:#fffaf1;
   background:linear-gradient(transparent,rgba(40,26,16,.72));font-family:var(--f-display);font-size:20px}
 
-.block{display:flex;flex-direction:column;gap:12px;text-align:center}
-.block h2{font-size:28px}
-.block p{color:var(--soft)}
-
-/* lo que habrá */
-.items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.item svg{width:40px;height:40px}
-.item b{font-family:var(--f-display);font-size:19px;font-weight:600}
-.item span{font-size:14px;color:var(--soft);line-height:1.4}
+/* letrero de madera colgado */
+.sign-wrap{display:flex;justify-content:center;padding-top:6px}
+.sign{position:relative;width:100%;max-width:440px;transform-origin:50% -60px;animation:swing 3.2s ease-out 1 both}
+@keyframes swing{0%{transform:rotate(3deg)}30%{transform:rotate(-2deg)}55%{transform:rotate(1deg)}80%{transform:rotate(-.4deg)}100%{transform:rotate(-.6deg)}}
+.ropes{position:relative;height:62px}
+.ropes i{position:absolute;bottom:0;width:4px;height:78px;border-radius:2px;
+  background:repeating-linear-gradient(160deg,#a88458 0 3px,#7d5d3a 3px 6px)}
+.ropes i:first-child{left:18%;transform:rotate(14deg);transform-origin:bottom}
+.ropes i:last-child{right:18%;transform:rotate(-14deg);transform-origin:bottom}
+.ropes b{position:absolute;left:50%;top:-12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9a9a,#4b4b4b)}
+.plank{position:relative;padding:30px 22px 34px;border-radius:10px 14px 9px 12px;text-align:center;color:#f6ead2;
+  background:
+   repeating-linear-gradient(176deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),
+   repeating-linear-gradient(183deg,rgba(60,32,14,.25) 0 1px,transparent 1px 17px),
+   radial-gradient(ellipse 30px 12px at 22% 38%,rgba(50,26,10,.55),transparent 70%),
+   radial-gradient(ellipse 22px 9px at 78% 70%,rgba(50,26,10,.5),transparent 70%),
+   linear-gradient(180deg,#8f5f37,#7a4c2a 48%,#6a4023);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -4px 0 rgba(0,0,0,.25),0 18px 30px rgba(74,52,36,.28)}
+.plank::before,.plank::after{content:'';position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9c2b3,#5b5348)}
+.plank::before{left:16%}.plank::after{right:16%}
+.plank h2{font-family:'Rye',var(--f-display);font-weight:400;font-size:clamp(28px,8vw,36px);color:#f3d58c;text-shadow:0 2px 0 rgba(0,0,0,.35);margin-bottom:14px}
+.plank ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.plank li{font-family:'Amatic SC',var(--f-script);font-weight:700;font-size:clamp(34px,10vw,44px);line-height:1.1;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.3);opacity:.95}
+.plank li:nth-child(2){color:#f2b9b4}
+.plank li:nth-child(3){color:#cfe3c4}
+.plank .star{display:block;color:#f3d58c;font-size:18px;margin-top:12px}
+.sign-wrap.wait .sign{animation:none}
+@media (prefers-reduced-motion:reduce){.sign{animation:none;transform:rotate(-.6deg)}}
 
 /* cuándo y dónde */
 .when{background:var(--ink);color:var(--paper);border-radius:22px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:6px}
@@ -131,27 +149,18 @@ figure{margin:0}
     <figcaption>Su capillita nos espera</figcaption>
   </figure>
 
-  <section class="block reveal">
-    <h2>Lo que habrá</h2>
-    <p>Nada de horarios ni protocolo. Llega, siéntate a la sombra y disfruta.</p>
-  </section>
-
-  <div class="items">
-    <div class="item reveal">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#b8774a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26h36"/><path d="M8 26c0 9 7 14 16 14s16-5 16-14"/><path d="M17 20c0-4 3-4 3-8M24 20c0-4 3-4 3-8M31 20c0-4 3-4 3-8"/></svg>
-      <b>Comida</b><span>Rica y hecha con amor</span>
-    </div>
-    <div class="item reveal">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#c45a6a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></svg>
-      <b>Música</b><span>Para cantar y bailar</span>
-    </div>
-    <div class="item reveal">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#2f6b4f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="15" r="5"/><circle cx="32" cy="15" r="5"/><path d="M6 38c0-7 4-12 10-12s10 5 10 12"/><path d="M22 38c0-7 4-12 10-12s10 5 10 12"/></svg>
-      <b>Familia</b><span>Primos, tíos y abuelos</span>
-    </div>
-    <div class="item reveal">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c-6 6-10 11-10 17a10 10 0 0020 0c0-6-4-11-10-17z"/><path d="M24 42v-6"/></svg>
-      <b>Convivio</b><span>Sombra, plática y buen rato</span>
+  <div class="sign-wrap reveal">
+    <div class="sign">
+      <div class="ropes" aria-hidden="true"><i></i><b></b><i></i></div>
+      <div class="plank">
+        <h2>Lo que habrá</h2>
+        <ul>
+          <li>Comida</li>
+          <li>Música</li>
+          <li>Ambiente familiar</li>
+        </ul>
+        <span class="star" aria-hidden="true">✦</span>
+      </div>
     </div>
   </div>
 
