@@ -109,7 +109,6 @@ h1,h2,p{margin:0}
 .virgen-box::before{animation:vela 2.4s ease-out .2s both,respira 3.6s ease-in-out 2.6s infinite}
 @keyframes vela{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
 @keyframes respira{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.93)}}
-.cell b.flip{animation:flip .45s ease-out}
 .cell{perspective:300px}
 @keyframes flip{0%{transform:rotateX(85deg);opacity:.2}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){
@@ -181,7 +180,7 @@ h1,h2,p{margin:0}
   function pad(n){return n<10?'0'+n:''+n}
   function set(id,v){var el=document.getElementById(id);if(el.textContent===v)return;
     var first=el.textContent==='--';el.textContent=v;if(first)return;
-    el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');}
+    }
   function tick(){
     var now=Date.now(), diff=target-now;
     if(diff<=0){document.getElementById('cells').hidden=true;var d=document.getElementById('done');d.hidden=false;
